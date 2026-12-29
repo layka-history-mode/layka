@@ -50,7 +50,7 @@ img{border-radius:8px}
 <dialog id="menu" onclick="if(event.target===this)this.close()"><nav id="nav" onclick="if(event.target!==this)menu.close()"></nav><button onclick="menu.close();bv.showModal()">Ajuda e privacidade</button><p>História</p><div id="top" onchange="menu.close()"></div></dialog>
 <dialog id="bv" style="margin:auto;height:auto;max-height:90dvh;width:92vw;max-width:420px;border-radius:16px">
 <h2 style="color:#f0c66b;margin:0">Oi, eu sou a Layka, sua parceira de histórias!</h2>
-<p>Sou uma IA que ajuda a criar histórias, personagens, arcos, cenas, diálogos e universos, revisar capítulos e destravar ideias. Quem decide o rumo é você.</p>
+<p>Sou uma IA que ajuda você a criar e desenvolver histórias, personagens, arcos, cenas, diálogos e universos. Também reviso capítulos, procuro contradições e ajudo a destravar ideias. Dou opiniões sinceras, mas quem decide o rumo da história é você.</p>
 <p><b>Para ativar a IA</b> (18 anos ou mais):<br>1. Abra <a style="color:#f0c66b" href="https://aistudio.google.com/api-keys" target="_blank">aistudio.google.com</a><br>2. Crie sua chave de API<br>3. No menu ☰, abra Ajustes, cole a chave e salve<br>Nunca compartilhe sua chave.</p>
 <p><b>Privacidade:</b> perguntas, registros da história e imagens são enviados ao Google. No plano gratuito, podem ser usados para melhorar os produtos dele. Não envie dados pessoais.</p>
 <p><b>Backup:</b> suas histórias ficam só neste aparelho. Exporte em Ajustes com frequência.</p>
@@ -69,7 +69,7 @@ window.fetch=async(u,o)=>{
  return r;
 };
 </script>
-<style>/*suave*/
+<script src="app.js?v=11"></script><style>/*suave*/
 #menu{translate:-100% 0;transition:translate .3s ease,display .3s allow-discrete,overlay .3s allow-discrete}
 #menu[open]{translate:0 0}
 #menu::backdrop{opacity:0;transition:opacity .3s,display .3s allow-discrete,overlay .3s allow-discrete}
@@ -81,26 +81,4 @@ window.fetch=async(u,o)=>{
 @keyframes anda{from{translate:1.15em 0}}
 </style>
 <style>main>select{position:sticky;top:-6px;z-index:5;box-shadow:0 0 0 8px #0f1117}</style>
-<!--fogos-->
-<style>
-#abre{animation:some .5s 3.6s forwards}
-#abre canvas{position:absolute;inset:0;width:100%;height:100%}
-#abre b,#abre span{position:relative;max-width:none;clip-path:none;text-shadow:0 0 18px #f0a34b;animation:nasce .8s 1.3s both}
-@keyframes nasce{from{opacity:0;transform:scale(.5)}}
-</style>
-<script>
-(()=>{const c=document.createElement('canvas');abre.prepend(c);
-const W=c.width=innerWidth,H=c.height=innerHeight,x=c.getContext('2d'),P=[];
-const cores=['#ffd166','#ff5d73','#5ee7ff','#9dff70','#c792ff','#ffffff'];
-function boom(px,py,n,f){const cor=cores[Math.random()*cores.length|0];
-for(let i=0;i<n;i++){const a=Math.PI*2*i/n,v=f*(.5+Math.random()*.6);P.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v,vida:1,cor})}}
-[[0,.25,.25],[300,.75,.3],[650,.3,.72],[1200,.5,.5],[1300,.5,.5],[1800,.78,.68],[2200,.22,.35],[2600,.65,.2]].forEach(([t,a,b])=>setTimeout(()=>boom(W*a,H*b,a===.5?90:55,a===.5?7:4.5),t));
-const ini=performance.now();
-(function quadro(t){x.globalCompositeOperation='destination-out';x.globalAlpha=.22;x.fillRect(0,0,W,H);
-x.globalCompositeOperation='lighter';
-for(const p of P){if(p.vida<=0)continue;p.x+=p.vx;p.y+=p.vy;p.vx*=.96;p.vy=p.vy*.96+.07;p.vida-=.014;
-x.globalAlpha=Math.max(p.vida,0);x.fillStyle=p.cor;x.beginPath();x.arc(p.x,p.y,2.4,0,7);x.fill()}
-if(t-ini<4200)requestAnimationFrame(quadro)})(ini)})();
-</script>
-<!--/fogos-->
 </body></html>
