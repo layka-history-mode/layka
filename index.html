@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171a23">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icone-192.png">
+<title>Layka</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0f1117;color:#eceef3;font:15px/1.55 system-ui,sans-serif;height:100dvh;display:flex;flex-direction:column}
+.bar{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;padding:8px;background:#171a23;border-bottom:1px solid #282c39}
+.bar h1{margin:0;text-align:center;font-size:20px;color:#f0c66b;letter-spacing:1px}
+main{flex:1;overflow:auto;padding:14px}
+button,select,input,textarea{font:inherit;color:inherit;background:#1e222e;border:1px solid #303547;border-radius:10px;padding:10px 12px}
+.bar button{border:0;background:none;font-size:22px;padding:4px}
+dialog{margin:0;height:100dvh;max-height:100dvh;width:280px;max-width:85vw;border:0;border-right:1px solid #282c39;padding:16px;background:#171a23;color:inherit}
+dialog::backdrop{background:#0009}
+nav{display:flex;flex-direction:column;gap:4px;margin-bottom:20px}
+nav button{text-align:left;border:0;background:none}
+nav button.on{background:#2b2a27;color:#f0c66b;font-weight:700}
+#top,.row{display:flex;gap:6px;flex-wrap:wrap}
+#top select{width:100%}
+#top button{flex:1;font-size:13px;padding:7px}
+button.go{background:#f0c66b;border-color:#f0c66b;color:#17130a;font-weight:700}
+textarea,input,main>select{width:100%;margin:4px 0 12px}
+:focus-visible{outline:2px solid #f0c66b}
+.msg,.card{white-space:pre-wrap;overflow-wrap:anywhere;background:#181c26;border:1px solid #282c39;border-radius:16px 16px 16px 4px;padding:12px 14px;margin:0 0 12px}
+.user{background:#2a3150;border-color:#3b446b;margin-left:14%;border-radius:16px 16px 4px 16px}
+.msg .row button{font-size:12px;padding:5px 10px;margin-top:6px}
+img{border-radius:8px}
+.err{color:#ff9d8a}
+.bar h1{font:700 34px/1.3 system-ui,sans-serif;letter-spacing:3px;background:linear-gradient(90deg,#ffe29a,#f0a34b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.composer{display:flex;align-items:flex-end;gap:6px;background:#1e222e;border:1px solid #303547;border-radius:28px;padding:6px;margin-bottom:10px}
+.composer textarea{flex:1;min-width:0;width:auto;margin:0;border:0;background:none;resize:none;height:46px;field-sizing:content;min-height:46px;max-height:140px}
+.composer button{flex:none;width:44px;height:44px;padding:0;border-radius:50%;font-size:20px}
+.composer .mais{font-size:28px;border:0;background:#2b3040}
+</style></head><body>
+<style>
+#abre{position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;background:#0f1117;color:#f0c66b;font:700 72px/1 system-ui,sans-serif;animation:some .4s 2.2s forwards}
+#abre b{animation:surge .7s both}
+#abre span{display:inline-block;overflow:hidden;white-space:nowrap;max-width:0;animation:escreve .9s .8s steps(4) forwards}
+@keyframes surge{from{opacity:0;transform:scale(.4)}}
+@keyframes escreve{to{max-width:4em}}
+@keyframes some{to{opacity:0;visibility:hidden}}
+</style>
+<div id="abre" aria-hidden="true"><b>L</b><span>ᴀʏᴋᴀ</span></div>
+
+<div class="bar"><button aria-label="Abrir menu" onclick="menu.showModal()">☰</button><h1 aria-label="Layka">Lᴀʏᴋᴀ</h1></div>
+<dialog id="menu" onclick="if(event.target===this)this.close()"><nav id="nav" onclick="if(event.target!==this)menu.close()"></nav><button onclick="menu.close();bv.showModal()">Ajuda e privacidade</button><p>História</p><div id="top" onchange="menu.close()"></div></dialog>
+<dialog id="bv" style="margin:auto;height:auto;max-height:90dvh;width:92vw;max-width:420px;border-radius:16px">
+<h2 style="color:#f0c66b;margin:0">Boas-vindas à Layka</h2>
+<p>Sua parceira para organizar histórias e vencer o bloqueio criativo.</p>
+<p><b>Para ativar a IA</b> (18 anos ou mais):<br>1. Abra <a style="color:#f0c66b" href="https://aistudio.google.com/api-keys" target="_blank">aistudio.google.com</a><br>2. Crie sua chave de API<br>3. No menu ☰, abra Ajustes, cole a chave e salve<br>Nunca compartilhe sua chave.</p>
+<p><b>Privacidade:</b> perguntas, registros da história e imagens são enviados ao Google. No plano gratuito, podem ser usados para melhorar os produtos dele. Não envie dados pessoais.</p>
+<p><b>Backup:</b> suas histórias ficam só neste aparelho. Exporte em Ajustes com frequência.</p>
+<button class="go" onclick="try{localStorage.setItem('layka-bv','1')}catch(e){}bv.close()">Entendi</button></dialog>
+<script>setTimeout(()=>{try{if(!localStorage.getItem('layka-bv'))bv.showModal()}catch(e){bv.showModal()}},2600)</script>
+<main id="main">Carregando…</main>
+<script>
+const f0=fetch;
+window.fetch=async(u,o)=>{
+ const r=await f0(u,o);
+ if(r.status===503&&String(u).includes('generativelanguage'))
+  for(const m of ['gemini-3.5-flash-lite','gemini-3.1-flash-lite','gemini-3.6-flash']){
+   const x=await f0(u.replace(/models\/[^:]+/,'models/'+m),o);
+   if(x.ok)return x;
+  }
+ return r;
+};
+</script>
+<script src="app.js?v=11"></script></body></html>
