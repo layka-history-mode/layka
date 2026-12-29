@@ -69,4 +69,15 @@ window.fetch=async(u,o)=>{
  return r;
 };
 </script>
-<script src="app.js?v=11"></script></body></html>
+<script src="app.js?v=11"></script><style>/*suave*/
+#menu{translate:-100% 0;transition:translate .3s ease,display .3s allow-discrete,overlay .3s allow-discrete}
+#menu[open]{translate:0 0}
+#menu::backdrop{opacity:0;transition:opacity .3s,display .3s allow-discrete,overlay .3s allow-discrete}
+#menu[open]::backdrop{opacity:1}
+@starting-style{#menu[open]{translate:-100% 0}#menu[open]::backdrop{opacity:0}}
+#abre b{animation:surge .7s cubic-bezier(.2,.7,.2,1) both,anda .9s .7s cubic-bezier(.4,0,.2,1) both}
+#abre span{max-width:none;clip-path:inset(0 100% 0 0);animation:escreve .9s .7s cubic-bezier(.4,0,.2,1) both,anda .9s .7s cubic-bezier(.4,0,.2,1) both}
+@keyframes escreve{to{clip-path:inset(0 0 0 0)}}
+@keyframes anda{from{translate:1.15em 0}}
+</style>
+</body></html>
