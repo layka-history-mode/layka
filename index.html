@@ -103,4 +103,43 @@ x.globalAlpha=Math.max(p.vida,0);x.fillStyle=p.cor;x.beginPath();x.arc(p.x,p.y,2
 if(t-ini<4200)requestAnimationFrame(quadro)})(ini)})();
 </script>
 <!--/fogos-->
+<script>
+if(window.Android&&Android.ouvir&&!window.webkitSpeechRecognition){
+window.SpeechRecognition=class{start(){window._r=this;Android.ouvir()}stop(){this.onend()}};
+window.ouviu=t=>{if(t)_r.onresult({results:[[{transcript:t}]]});_r.onend()};
+if(!window.speechSynthesis){window.speechSynthesis={speaking:false,cancel(){},speak(){}};window.SpeechSynthesisUtterance=class{}}}
+</script>
+<!--voz-->
+<script>
+(()=>{const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R||!window.speechSynthesis)return;
+let ouvindo=null,espera=null;
+let audio=null,avisou=false;
+function reserva(t){speechSynthesis.cancel();
+for(const f of t.match(/[^.!?\n]+[.!?]*/g)||[]){const u=new SpeechSynthesisUtterance(f);u.lang='pt-BR';speechSynthesis.speak(u)}}
+async function falar(t){t=t.replace(/[*#_`<>]/g,'').slice(0,1500);
+try{const r=await (typeof f0==='function'?f0:fetch)('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash-lite-tts:generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':cfg.key},
+body:JSON.stringify({contents:[{role:'user',parts:[{text:t,speech_metadata:{style:'warm, friendly, natural conversation in Brazilian Portuguese'}}]}],generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{voice:'Sulafat'}}}})});
+if(!r.ok)throw Error(r.status);
+const d=(await r.json()).candidates[0].content.parts[0].inlineData.data;
+audio=new Audio('data:audio/wav;base64,'+d);await audio.play()}
+catch(e){if(!avisou){avisou=true;alert('Voz do Gemini indisponível ('+e.message+'). Vou usar a do celular.')}reserva(t)}}
+function ouvir(b){
+if(audio&&!audio.paused){audio.pause();return}
+if(speechSynthesis.speaking){speechSynthesis.cancel();return}
+if(ouvindo){ouvindo.stop();return}
+if(busy)return;
+speechSynthesis.speak(new SpeechSynthesisUtterance(' '));
+const r=ouvindo=new R();r.lang='pt-BR';b.textContent='🔴';
+r.onresult=e=>{const c=document.querySelector('.composer textarea');if(!c)return;
+c.value=(c.value+' '+e.results[0][0].transcript).trim();c.dispatchEvent(new Event('input'));
+espera=cur;document.querySelector('.composer .go').click()};
+r.onerror=e=>{if(e.error!=='aborted')alert(e.error==='not-allowed'?'Permita o microfone para este site.':'Não consegui ouvir ('+e.error+').')};
+r.onend=()=>{ouvindo=null;b.textContent='🎤'};r.start()}
+new MutationObserver(()=>{
+const c=document.querySelector('.composer');
+if(c&&!c.querySelector('.mic')){const b=document.createElement('button');b.className='mic';b.textContent='🎤';b.setAttribute('aria-label','Falar');b.onclick=()=>ouvir(b);c.insertBefore(b,c.querySelector('.go'))}
+if(espera&&espera===cur&&!busy){const m=cur.chat.at(-1);if(m&&m.role==='model'){espera=null;falar(m.text)}}
+}).observe(main,{childList:true})})();
+</script>
+<!--/voz-->
 </body></html>
