@@ -50,7 +50,7 @@ img{border-radius:8px}
 <dialog id="menu" onclick="if(event.target===this)this.close()"><nav id="nav" onclick="if(event.target!==this)menu.close()"></nav><button onclick="menu.close();bv.showModal()">Ajuda e privacidade</button><p>História</p><div id="top" onchange="menu.close()"></div></dialog>
 <dialog id="bv" style="margin:auto;height:auto;max-height:90dvh;width:92vw;max-width:420px;border-radius:16px">
 <h2 style="color:#f0c66b;margin:0">Oi, eu sou a Layka, sua parceira de histórias!</h2>
-<p>Sou uma IA que ajuda a criar histórias, personagens, arcos, cenas, diálogos e universos, revisar capítulos e destravar ideias. Quem decide o rumo é você.</p>
+<p>Sou uma IA que ajuda você a criar e desenvolver histórias, personagens, arcos, cenas, diálogos e universos. Também reviso capítulos, procuro contradições e ajudo a destravar ideias. Dou opiniões sinceras, mas quem decide o rumo da história é você.</p>
 <p><b>Para ativar a IA</b> (18 anos ou mais):<br>1. Abra <a style="color:#f0c66b" href="https://aistudio.google.com/api-keys" target="_blank">aistudio.google.com</a><br>2. Crie sua chave de API<br>3. No menu ☰, abra Ajustes, cole a chave e salve<br>Nunca compartilhe sua chave.</p>
 <p><b>Privacidade:</b> perguntas, registros da história e imagens são enviados ao Google. No plano gratuito, podem ser usados para melhorar os produtos dele. Não envie dados pessoais.</p>
 <p><b>Backup:</b> suas histórias ficam só neste aparelho. Exporte em Ajustes com frequência.</p>
@@ -69,7 +69,7 @@ window.fetch=async(u,o)=>{
  return r;
 };
 </script>
-<style>/*suave*/
+<script src="app.js?v=50"></script><style>/*suave*/
 #menu{translate:-100% 0;transition:translate .3s ease,display .3s allow-discrete,overlay .3s allow-discrete}
 #menu[open]{translate:0 0}
 #menu::backdrop{opacity:0;transition:opacity .3s,display .3s allow-discrete,overlay .3s allow-discrete}
