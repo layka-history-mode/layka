@@ -167,4 +167,5 @@ janela('<button data-a="ed">✏️ Editar mensagem</button><button data-a="ex" s
 </script>
 <!--/editar-->
 <style id="op-centro">.op{inset:0;height:fit-content;width:min(300px,85vw)}</style>
+<style id="op-anima">.op[open]{animation:op-surge .28s cubic-bezier(.2,.8,.2,1) both}.op[open]::backdrop{animation:op-fundo .28s ease both}@keyframes op-surge{from{opacity:0;transform:scale(.85) translateY(14px)}}@keyframes op-fundo{from{opacity:0}}</style>
 </body></html>
