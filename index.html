@@ -168,4 +168,46 @@ janela('<button data-a="ed">✏️ Editar mensagem</button><button data-a="ex" s
 <!--/editar-->
 <style id="op-centro">.op{inset:0;height:fit-content;width:min(300px,85vw)}</style>
 <style id="op-anima">.op[open]{animation:op-surge .28s cubic-bezier(.2,.8,.2,1) both}.op[open]::backdrop{animation:op-fundo .28s ease both}@keyframes op-surge{from{opacity:0;transform:scale(.85) translateY(14px)}}@keyframes op-fundo{from{opacity:0}}</style>
+<!--chats-->
+<style>
+#conversas{margin-top:20px}
+#conversas button{display:block;width:100%;margin-top:6px;text-align:left;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#conversas .atual{background:#2b2a27;color:#f0c66b}
+#desce{position:fixed;right:16px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:6;width:46px;height:46px;border-radius:50%;padding:0;font-size:22px;background:#f0c66b;color:#17130a;border:0}
+#desce[hidden]{display:none}
+</style>
+<button id="desce" aria-label="Ir para o final" hidden>↓</button>
+<script>
+(()=>{const area=document.createElement('div');area.id='conversas';menu.append(area);
+function lista(s){if(!s.chats){s.chats=[{id:uid(),nome:'Conversa 1'}];s.ativo=s.chats[0].id}return s.chats}
+const msgs=(s,c)=>c.id===s.ativo?s.chat:(c.msgs||[]);
+const titulo=(s,c)=>c.nome.startsWith('Conversa ')&&msgs(s,c)[0]?msgs(s,c)[0].text.slice(0,40):c.nome;
+function guardar(s){const a=s.chats.find(c=>c.id===s.ativo);if(a)a.msgs=s.chat}
+async function abrir(s,c){s.ativo=c.id;error='';draft='';pics=[];tab='chat';menu.close();await save(s);render()}
+async function trocar(id){const s=cur;if(busy)return alert('Espere a Layka responder.');if(id===s.ativo)return menu.close();
+const c=s.chats.find(x=>x.id===id),m=c.msgs||[];guardar(s);s.chat=m;delete c.msgs;await abrir(s,c)}
+async function nova(){const s=cur;if(busy)return alert('Espere a Layka responder.');lista(s);guardar(s);
+const c={id:uid(),nome:'Conversa '+(s.chats.length+1)};s.chats.push(c);s.chat=[];await abrir(s,c)}
+async function renomear(){const s=cur,c=s.chats.find(x=>x.id===s.ativo),n=prompt('Nome da conversa',titulo(s,c))?.trim();if(n){c.nome=n;await save(s);desenhar()}}
+async function apagar(){const s=cur;if(busy||!confirm('Excluir esta conversa? A memória da história continua.'))return;
+s.chats=s.chats.filter(c=>c.id!==s.ativo);if(!s.chats.length)s.chats=[{id:uid(),nome:'Conversa 1'}];
+const c=s.chats.at(-1);s.chat=c.msgs||[];delete c.msgs;await abrir(s,c)}
+function botao(t,f,cl){const b=document.createElement('button');b.textContent=t;b.onclick=f;b.className=cl||'';return b}
+function desenhar(){if(!cur)return;const s=cur,p=document.createElement('p');p.textContent='Conversas';
+area.replaceChildren(p,botao('+ Nova conversa',nova,'go'),...lista(s).map(c=>botao(titulo(s,c),()=>trocar(c.id),c.id===s.ativo?'atual':'')),botao('✏️ Renomear conversa',renomear),botao('🗑️ Excluir conversa',apagar))}
+new MutationObserver(()=>{if(menu.open)desenhar()}).observe(menu,{attributeFilter:['open']});
+const fim=()=>main.scrollTop=main.scrollHeight;
+const longe=()=>main.scrollHeight-main.scrollTop-main.clientHeight;
+const seta=()=>desce.hidden=tab!=='chat'||longe()<200;
+let onde='',total=0;
+new MutationObserver(()=>{if(!cur||tab!=='chat'){onde='';seta();return}
+const k=cur.id+cur.ativo,n=cur.chat.length;
+if(k!==onde)fim();else if(n!==total){const u=main.querySelectorAll('.msg'),m=u[u.length-1];
+if(m&&m.classList.contains('model'))m.scrollIntoView({block:'start'});else fim()}
+onde=k;total=n;seta()}).observe(main,{childList:true});
+main.addEventListener('scroll',seta);
+main.addEventListener('load',()=>{if(longe()<300)fim()},true);
+desce.onclick=()=>main.scrollTo({top:main.scrollHeight,behavior:'smooth'})})();
+</script>
+<!--/chats-->
 </body></html>
