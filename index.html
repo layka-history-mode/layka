@@ -142,4 +142,28 @@ if(espera&&espera===cur&&!busy){const m=cur.chat.at(-1);if(m&&m.role==='model'){
 }).observe(main,{childList:true})})();
 </script>
 <!--/voz-->
+<!--editar-->
+<style>
+.msg.user{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.msg.marcada{background:#5a2229;border-color:#ff6b6b}
+.op{margin:auto;width:88vw;max-width:360px;height:auto;border-radius:16px;border:1px solid #303547}
+.op button{display:block;width:100%;margin-top:8px}
+.op textarea{width:100%}
+.op .perigo{background:#c93c46;border-color:#c93c46;color:#fff}
+</style>
+<script>
+(()=>{function janela(html,acoes,fechou){const d=document.createElement('dialog');d.className='op';d.innerHTML=html;
+d.onclick=e=>{const a=e.target.dataset.a;if(e.target===d)d.close();else if(a){d.close();if(acoes[a])acoes[a](d)}};
+d.onclose=()=>{d.remove();if(fechou)fechou()};document.body.append(d);d.showModal();return d}
+function excluir(s,m,el){el.classList.add('marcada');
+janela('<p>Essa mensagem e a resposta dela serão apagadas da memória da Layka. Tem certeza?</p><button data-a="nao">Não</button><button class="perigo" data-a="sim">🗑️ Excluir</button>',
+{sim:async()=>{const i=s.chat.indexOf(m);if(i<0||busy)return;s.chat.splice(i,s.chat[i+1]?.role==='model'?2:1);error='';await save(s);render()}},()=>el.classList.remove('marcada'))}
+function editar(s,m){const d=janela('<p>Editar mensagem. As mensagens depois dela serão apagadas e a Layka responderá de novo.</p><textarea rows="4"></textarea><button data-a="ok" class="go">Salvar e enviar</button><button data-a="nao">Cancelar</button>',
+{ok:async d=>{const t=d.querySelector('textarea').value.trim(),i=s.chat.indexOf(m);if(!t||i<0||busy||s!==cur)return;s.chat.splice(i,s.chat.length-i,{...m,text:t});error='';await save(s);generate()}});
+d.querySelector('textarea').value=m.text}
+main.addEventListener('contextmenu',e=>{const el=e.target.closest('.msg.user');if(!el)return;e.preventDefault();if(busy)return;
+const s=cur,m=s.chat[[...main.querySelectorAll('.msg')].indexOf(el)];if(!m)return;
+janela('<button data-a="ed">✏️ Editar mensagem</button><button data-a="ex" style="color:#ff6b6b">🗑️ Excluir</button>',{ed:()=>editar(s,m),ex:()=>excluir(s,m,el)})})})();
+</script>
+<!--/editar-->
 </body></html>
